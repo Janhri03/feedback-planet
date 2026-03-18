@@ -4,10 +4,12 @@ body {
   color: white;
   text-align: center;
   background: radial-gradient(circle, #06143b, #020a2a);
+  height: 100vh;
+  overflow: hidden; /* ❌ removes scroll */
 }
 
 h1 {
-  margin-top: 30px;
+  margin-top: 20px;
 }
 
 .subtitle {
@@ -18,9 +20,10 @@ h1 {
   position: relative;
   width: 500px;
   height: 500px;
-  margin: 50px auto;
+  margin: 20px auto;
 }
 
+/* SUN */
 .sun {
   width: 100px;
   height: 100px;
@@ -32,14 +35,14 @@ h1 {
   box-shadow: 0 0 40px orange;
 }
 
-/* ORBITS */
+/* ORBITS (NO ROTATION NOW) */
 .orbit {
   position: absolute;
   border: 1px solid rgba(255,255,255,0.2);
   border-radius: 50%;
-  animation: rotate 20s linear infinite;
 }
 
+/* orbit sizes */
 .orbit1 {
   width: 200px;
   height: 200px;
@@ -61,33 +64,45 @@ h1 {
   left: 50px;
 }
 
-@keyframes rotate {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-
-/* PLANETS */
+/* PLANETS (manually positioned now) */
 .planet {
   width: 60px;
   height: 60px;
   border-radius: 50%;
   position: absolute;
-  top: -30px;
-  left: 50%;
-  transform: translateX(-50%);
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 10px;
 }
 
+/* positions */
+.orbit1 .planet {
+  top: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.orbit2 .planet {
+  top: 50%;
+  right: -30px;
+  transform: translateY(-50%);
+}
+
+.orbit3 .planet {
+  top: 50%;
+  left: -30px;
+  transform: translateY(-50%);
+}
+
+/* colors */
 .green { background: #2ecc71; }
 .blue { background: #3498db; }
 .orange { background: #e67e22; }
 
 /* BUTTONS */
 .buttons {
-  margin-top: 30px;
+  margin-top: 10px;
 }
 
 button {
