@@ -7,44 +7,70 @@ body {
   background: radial-gradient(circle, #06143b, #020a2a);
 }
 
-/* ⭐ Stars */
+/* ⭐ Stars animation */
 .stars {
   position: fixed;
-  width: 100%;
-  height: 100%;
+  width: 200%;
+  height: 200%;
   background: url('https://www.transparenttextures.com/patterns/stardust.png');
-  animation: moveStars 60s linear infinite;
+  animation: moveStars 80s linear infinite;
+  z-index: 0;
 }
 
 @keyframes moveStars {
-  from { background-position: 0 0; }
-  to { background-position: 1000px 1000px; }
+  from { transform: translate(0,0); }
+  to { transform: translate(-500px,-500px); }
 }
 
 /* Layout */
 .container {
-  position: relative;
-  text-align: center;
-  z-index: 1;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
 }
 
+/* Title */
 h1 {
-  margin-top: 20px;
+  position: absolute;
+  top: 30px;
 }
 
 .subtitle {
+  position: absolute;
+  top: 80px;
   color: #aaa;
 }
 
-/* 📦 Glass panel */
+/* Info button */
+.info-btn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255,255,255,0.1);
+  color: white;
+  cursor: pointer;
+}
+
 .info-box {
-  width: 60%;
-  margin: 20px auto;
+  position: absolute;
+  top: 120px;
+  width: 50%;
   padding: 20px;
   background: rgba(255,255,255,0.08);
   border-radius: 15px;
   backdrop-filter: blur(10px);
-  border: 1px solid rgba(255,255,255,0.2);
+  opacity: 0;
+  transition: 0.3s;
+}
+
+.info-box.active {
+  opacity: 1;
 }
 
 /* Solar system */
@@ -52,78 +78,75 @@ h1 {
   position: relative;
   width: 500px;
   height: 500px;
-  margin: 30px auto;
 }
 
-/* ☀️ Sun glow */
+/* Sun */
 .sun {
-  width: 100px;
-  height: 100px;
-  background: radial-gradient(circle, orange, #ffae00);
+  width: 120px;
+  height: 120px;
+  background: orange;
   border-radius: 50%;
   position: absolute;
-  top: 200px;
-  left: 200px;
+  top: 190px;
+  left: 190px;
   box-shadow: 0 0 60px orange;
 }
 
-/* 💫 Orbits */
+/* Orbits */
 .orbit {
   position: absolute;
   border-radius: 50%;
   border: 1px solid rgba(255,255,255,0.2);
-  box-shadow: 0 0 15px rgba(255,255,255,0.1);
 }
 
 .orbit1 {
-  width: 200px;
-  height: 200px;
-  top: 150px;
-  left: 150px;
+  width: 260px;
+  height: 260px;
+  top: 120px;
+  left: 120px;
 }
 
 .orbit2 {
-  width: 300px;
-  height: 300px;
-  top: 100px;
-  left: 100px;
+  width: 360px;
+  height: 360px;
+  top: 70px;
+  left: 70px;
 }
 
 .orbit3 {
-  width: 400px;
-  height: 400px;
-  top: 50px;
-  left: 50px;
+  width: 460px;
+  height: 460px;
+  top: 20px;
+  left: 20px;
 }
 
-/* 🪐 Planets */
+/* Planets */
 .planet {
-  width: 70px;
-  height: 70px;
+  width: 105px;
+  height: 105px;
   border-radius: 50%;
   position: absolute;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 11px;
-  box-shadow: 0 0 20px rgba(255,255,255,0.3);
+  cursor: pointer;
 }
 
 .orbit1 .planet {
-  top: -35px;
+  top: -52px;
   left: 50%;
   transform: translateX(-50%);
 }
 
 .orbit2 .planet {
   top: 50%;
-  right: -35px;
+  right: -52px;
   transform: translateY(-50%);
 }
 
 .orbit3 .planet {
   top: 50%;
-  left: -35px;
+  left: -52px;
   transform: translateY(-50%);
 }
 
@@ -132,24 +155,53 @@ h1 {
 .blue { background: #3498db; }
 .orange { background: #e67e22; }
 
-/* 🔘 Buttons */
-.buttons {
+/* Modal */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: none;
+  background: rgba(0,0,0,0.6);
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background: #1e2a44;
+  padding: 20px;
+  border-radius: 15px;
+  width: 350px;
+}
+
+.close {
+  float: right;
+  cursor: pointer;
+}
+
+.feedback-options {
+  display: flex;
+  justify-content: space-between;
+}
+
+.option {
+  padding: 10px;
+  border: 1px solid #555;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.option.selected {
+  border: 2px solid #4187ff;
+}
+
+textarea {
+  width: 100%;
   margin-top: 10px;
 }
 
-button {
-  margin: 10px;
-  padding: 15px 30px;
-  border: none;
-  border-radius: 12px;
-  background: linear-gradient(45deg, #4187ff, #a01fff);
-  color: white;
-  cursor: pointer;
-  font-weight: bold;
-  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
-  transition: 0.3s;
-}
-
-button:hover {
-  transform: scale(1.05);
+.submit-btn {
+  width: 100%;
+  margin-top: 10px;
 }
