@@ -1,75 +1,100 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Feedback Planet System</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <div class="stars"></div>
 
-<!-- ⭐ Stars -->
-<div class="stars"></div>
+  <button class="info-btn" id="infoBtn" aria-label="Toggle instructions">i</button>
 
-<!-- Info button -->
-<button class="info-btn" id="infoBtn">i</button>
+  <div class="info-box" id="infoBox">
+    <h3>How It Works</h3>
+    <p>• Click on any planet to leave feedback.</p>
+    <p>• Choose whether your feedback is positive, a suggestion, or something that needs work.</p>
+    <p>• Add extra thoughts if you want to explain more.</p>
+    <p>• This helps each area improve over time.</p>
+  </div>
 
-<!-- Info panel -->
-<div class="info-box" id="infoBox">
-  <h3>How It Works</h3>
-  <p>• Click a planet to give feedback</p>
-  <p>• Positive = growth 🌱</p>
-  <p>• Negative = needs attention ⚠️</p>
-  <p>• Suggestions improve areas 💡</p>
-</div>
-
-<div class="container">
-  <h1>✨ Feedback Planet System</h1>
-  <p class="subtitle">Watch planets evolve based on your feedback</p>
-
-  <div class="solar-system">
-    <div class="sun"></div>
-
-    <div class="orbit orbit1">
-      <div class="planet green" onclick="giveFeedback('Open Area')">Open</div>
+  <main class="container">
+    <div class="title-wrap">
+      <h1>✨ Feedback Planet System</h1>
+      <p class="subtitle">Watch planets evolve based on your feedback</p>
     </div>
 
-    <div class="orbit orbit2">
-      <div class="planet blue" onclick="giveFeedback('Library')">Library</div>
-    </div>
+    <section class="solar-system">
+      <div class="orbit orbit-outer"></div>
+      <div class="orbit orbit-middle"></div>
+      <div class="orbit orbit-inner"></div>
 
-    <div class="orbit orbit3">
-      <div class="planet orange" onclick="giveFeedback('Classroom')">Class</div>
+      <div class="sun"></div>
+
+      <button
+        class="planet planet-open"
+        data-planet="Open Area"
+        aria-label="Open Area Planet"
+      >
+        Open
+      </button>
+
+      <button
+        class="planet planet-library"
+        data-planet="Library"
+        aria-label="Library Planet"
+      >
+        Library
+      </button>
+
+      <button
+        class="planet planet-classroom"
+        data-planet="Classroom"
+        aria-label="Classroom Planet"
+      >
+        Class
+      </button>
+    </section>
+  </main>
+
+  <div class="modal" id="feedbackModal">
+    <div class="modal-content">
+      <button class="close-btn" id="closeModalBtn" aria-label="Close feedback modal">×</button>
+
+      <h2>Share Feedback</h2>
+      <h4 id="planetName">Planet</h4>
+      <p id="planetDescription">Share feedback about your experience.</p>
+
+      <p class="section-label">Select feedback type:</p>
+
+      <div class="feedback-options">
+        <button class="option" data-type="Positive" type="button">
+          <span class="icon">👍</span>
+          <span>Positive</span>
+        </button>
+        <button class="option" data-type="Suggestion" type="button">
+          <span class="icon">💡</span>
+          <span>Suggestion</span>
+        </button>
+        <button class="option" data-type="Needs Work" type="button">
+          <span class="icon">👎</span>
+          <span>Needs Work</span>
+        </button>
+      </div>
+
+      <label class="section-label" for="feedbackText">Additional thoughts (optional):</label>
+      <textarea
+        id="feedbackText"
+        placeholder="Share more details about your experience..."
+      ></textarea>
+
+      <button class="submit-btn" id="submitFeedbackBtn" type="button">
+        Submit Feedback
+      </button>
     </div>
   </div>
-</div>
 
-<!-- 🌌 FEEDBACK MODAL -->
-<div class="modal" id="feedbackModal">
-  <div class="modal-content">
-
-    <span class="close" onclick="closeModal()">×</span>
-
-    <h2>Share Feedback</h2>
-    <h4 id="planetName">Planet</h4>
-
-    <p>Share feedback about your experience.</p>
-
-    <p>Select feedback type:</p>
-
-    <div class="feedback-options">
-      <div class="option" onclick="selectOption(this)">👍<br>Positive</div>
-      <div class="option" onclick="selectOption(this)">💡<br>Suggestion</div>
-      <div class="option" onclick="selectOption(this)">👎<br>Needs Work</div>
-    </div>
-
-    <p>Additional thoughts:</p>
-    <textarea placeholder="Share more details..."></textarea>
-
-    <button class="submit-btn">Submit Feedback</button>
-
-  </div>
-</div>
-
-<script src="script.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
