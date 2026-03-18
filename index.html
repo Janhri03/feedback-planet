@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Feedback Planet System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <h1>✨ Feedback Planet System</h1>
+  <p class="subtitle">Watch planets evolve based on your feedback</p>
+
+  <div class="solar-system">
+    <div class="sun"></div>
+
+    <div class="orbit orbit1">
+      <div class="planet green">Open Area</div>
+    </div>
+
+    <div class="orbit orbit2">
+      <div class="planet blue">Library</div>
+    </div>
+
+    <div class="orbit orbit3">
+      <div class="planet orange">Classroom</div>
+    </div>
+  </div>
+
+  <div class="buttons">
+    <button onclick="giveFeedback('Library')">Library</button>
+    <button onclick="giveFeedback('Open Area')">Open Area</button>
+    <button onclick="giveFeedback('Classroom')">Classroom</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

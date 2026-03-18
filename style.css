@@ -1,0 +1,101 @@
+body {
+  margin: 0;
+  font-family: Arial;
+  color: white;
+  text-align: center;
+  background: radial-gradient(circle, #06143b, #020a2a);
+}
+
+h1 {
+  margin-top: 30px;
+}
+
+.subtitle {
+  color: #aaa;
+}
+
+.solar-system {
+  position: relative;
+  width: 500px;
+  height: 500px;
+  margin: 50px auto;
+}
+
+.sun {
+  width: 100px;
+  height: 100px;
+  background: orange;
+  border-radius: 50%;
+  position: absolute;
+  top: 200px;
+  left: 200px;
+  box-shadow: 0 0 40px orange;
+}
+
+/* ORBITS */
+.orbit {
+  position: absolute;
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 50%;
+  animation: rotate 20s linear infinite;
+}
+
+.orbit1 {
+  width: 200px;
+  height: 200px;
+  top: 150px;
+  left: 150px;
+}
+
+.orbit2 {
+  width: 300px;
+  height: 300px;
+  top: 100px;
+  left: 100px;
+}
+
+.orbit3 {
+  width: 400px;
+  height: 400px;
+  top: 50px;
+  left: 50px;
+}
+
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* PLANETS */
+.planet {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  position: absolute;
+  top: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+}
+
+.green { background: #2ecc71; }
+.blue { background: #3498db; }
+.orange { background: #e67e22; }
+
+/* BUTTONS */
+.buttons {
+  margin-top: 30px;
+}
+
+button {
+  margin: 10px;
+  padding: 15px 25px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(45deg, #4187ff, #a01fff);
+  color: white;
+  cursor: pointer;
+}
