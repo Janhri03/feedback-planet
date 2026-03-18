@@ -2,10 +2,30 @@ body {
   margin: 0;
   font-family: Arial;
   color: white;
-  text-align: center;
-  background: radial-gradient(circle, #06143b, #020a2a);
   height: 100vh;
-  overflow: hidden; /* ❌ removes scroll */
+  overflow: hidden;
+  background: radial-gradient(circle, #06143b, #020a2a);
+}
+
+/* ⭐ Stars */
+.stars {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: url('https://www.transparenttextures.com/patterns/stardust.png');
+  animation: moveStars 60s linear infinite;
+}
+
+@keyframes moveStars {
+  from { background-position: 0 0; }
+  to { background-position: 1000px 1000px; }
+}
+
+/* Layout */
+.container {
+  position: relative;
+  text-align: center;
+  z-index: 1;
 }
 
 h1 {
@@ -16,33 +36,45 @@ h1 {
   color: #aaa;
 }
 
+/* 📦 Glass panel */
+.info-box {
+  width: 60%;
+  margin: 20px auto;
+  padding: 20px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 15px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.2);
+}
+
+/* Solar system */
 .solar-system {
   position: relative;
   width: 500px;
   height: 500px;
-  margin: 20px auto;
+  margin: 30px auto;
 }
 
-/* SUN */
+/* ☀️ Sun glow */
 .sun {
   width: 100px;
   height: 100px;
-  background: orange;
+  background: radial-gradient(circle, orange, #ffae00);
   border-radius: 50%;
   position: absolute;
   top: 200px;
   left: 200px;
-  box-shadow: 0 0 40px orange;
+  box-shadow: 0 0 60px orange;
 }
 
-/* ORBITS (NO ROTATION NOW) */
+/* 💫 Orbits */
 .orbit {
   position: absolute;
-  border: 1px solid rgba(255,255,255,0.2);
   border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.2);
+  box-shadow: 0 0 15px rgba(255,255,255,0.1);
 }
 
-/* orbit sizes */
 .orbit1 {
   width: 200px;
   height: 200px;
@@ -64,53 +96,60 @@ h1 {
   left: 50px;
 }
 
-/* PLANETS (manually positioned now) */
+/* 🪐 Planets */
 .planet {
-  width: 60px;
-  height: 60px;
+  width: 70px;
+  height: 70px;
   border-radius: 50%;
   position: absolute;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 10px;
+  font-size: 11px;
+  box-shadow: 0 0 20px rgba(255,255,255,0.3);
 }
 
-/* positions */
 .orbit1 .planet {
-  top: -30px;
+  top: -35px;
   left: 50%;
   transform: translateX(-50%);
 }
 
 .orbit2 .planet {
   top: 50%;
-  right: -30px;
+  right: -35px;
   transform: translateY(-50%);
 }
 
 .orbit3 .planet {
   top: 50%;
-  left: -30px;
+  left: -35px;
   transform: translateY(-50%);
 }
 
-/* colors */
+/* Colors */
 .green { background: #2ecc71; }
 .blue { background: #3498db; }
 .orange { background: #e67e22; }
 
-/* BUTTONS */
+/* 🔘 Buttons */
 .buttons {
   margin-top: 10px;
 }
 
 button {
   margin: 10px;
-  padding: 15px 25px;
+  padding: 15px 30px;
   border: none;
-  border-radius: 10px;
+  border-radius: 12px;
   background: linear-gradient(45deg, #4187ff, #a01fff);
   color: white;
   cursor: pointer;
+  font-weight: bold;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.05);
 }

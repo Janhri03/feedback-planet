@@ -7,29 +7,43 @@
 </head>
 <body>
 
-  <h1>✨ Feedback Planet System</h1>
-  <p class="subtitle">Watch planets evolve based on your feedback</p>
+  <!-- ⭐ Background stars -->
+  <div class="stars"></div>
 
-  <div class="solar-system">
-    <div class="sun"></div>
+  <div class="container">
+    <h1>✨ Feedback Planet System</h1>
+    <p class="subtitle">Watch planets evolve based on your feedback</p>
 
-    <div class="orbit orbit1">
-      <div class="planet green">Open Area</div>
+    <!-- 💫 Glass panel -->
+    <div class="info-box">
+      <h3>How It Works</h3>
+      <p>• Click on planets to view feedback</p>
+      <p>• Give feedback using buttons</p>
+      <p>• Positive = growth 🌱</p>
+      <p>• Negative = needs attention ⚠️</p>
     </div>
 
-    <div class="orbit orbit2">
-      <div class="planet blue">Library</div>
+    <div class="solar-system">
+      <div class="sun"></div>
+
+      <div class="orbit orbit1">
+        <div class="planet green">Open</div>
+      </div>
+
+      <div class="orbit orbit2">
+        <div class="planet blue">Library</div>
+      </div>
+
+      <div class="orbit orbit3">
+        <div class="planet orange">Class</div>
+      </div>
     </div>
 
-    <div class="orbit orbit3">
-      <div class="planet orange">Classroom</div>
+    <div class="buttons">
+      <button onclick="giveFeedback('Library')">Library</button>
+      <button onclick="giveFeedback('Open Area')">Open Area</button>
+      <button onclick="giveFeedback('Classroom')">Classroom</button>
     </div>
-  </div>
-
-  <div class="buttons">
-    <button onclick="giveFeedback('Library')">Library</button>
-    <button onclick="giveFeedback('Open Area')">Open Area</button>
-    <button onclick="giveFeedback('Classroom')">Classroom</button>
   </div>
 
   <script src="script.js"></script>

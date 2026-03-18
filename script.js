@@ -1,3 +1,3 @@
 function giveFeedback(planet) {
-  alert("Feedback given for " + planet);
+  alert("Feedback submitted for " + planet);
 }
