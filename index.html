@@ -13,11 +13,10 @@
 
   <div class="info-box" id="infoBox">
     <h3>How It Works</h3>
-    <p>• Click on any planet to leave feedback.</p>
-    <p>• Positive feedback helps the planet grow plants.</p>
-    <p>• Suggestions add new buildings and improvements.</p>
-    <p>• Negative feedback creates cracks to show problems.</p>
-    <p>• Each planet also shows live feedback statistics.</p>
+    <p>🌱 <strong>Positive</strong> — grows plants, trees, and life on the planet surface.</p>
+    <p>💡 <strong>Suggestions</strong> — builds huts, skyscrapers, and futuristic cities.</p>
+    <p>👎 <strong>Needs Work</strong> — cracks the surface, creates craters, and spawns toxic storms.</p>
+    <p>More feedback of each type unlocks deeper visual tiers. Click any planet to share yours!</p>
   </div>
 
   <main class="container">
@@ -33,26 +32,44 @@
 
       <div class="sun"></div>
 
-      <button class="planet planet-open" data-planet="Open Area" aria-label="Open Area Planet">
-        <span class="planet-label">Open</span>
-        <div class="planet-decor plants"></div>
-        <div class="planet-decor buildings"></div>
-        <div class="planet-decor cracks"></div>
-      </button>
+      <!-- Open Area — outer orbit -->
+      <div class="orbit-carrier" id="carrier-open" style="--orbit-dur:90s; --orbit-delay:0s;">
+        <button class="planet planet-open" data-planet="Open Area" aria-label="Open Area Planet" style="left:245px;">
+          <div class="planet-storm" aria-hidden="true"></div>
+          <div class="planet-ring" aria-hidden="true"></div>
+          <span class="planet-label">Open Area</span>
+          <div class="planet-decor plants"></div>
+          <div class="planet-decor buildings"></div>
+          <div class="planet-decor cracks"></div>
+          <div class="planet-decor fireflies"></div>
+        </button>
+      </div>
 
-      <button class="planet planet-library" data-planet="Library" aria-label="Library Planet">
-        <span class="planet-label">Library</span>
-        <div class="planet-decor plants"></div>
-        <div class="planet-decor buildings"></div>
-        <div class="planet-decor cracks"></div>
-      </button>
+      <!-- Library — middle orbit -->
+      <div class="orbit-carrier" id="carrier-library" style="--orbit-dur:60s; --orbit-delay:-20s;">
+        <button class="planet planet-library" data-planet="Library" aria-label="Library Planet" style="left:185px;">
+          <div class="planet-storm" aria-hidden="true"></div>
+          <div class="planet-ring" aria-hidden="true"></div>
+          <span class="planet-label">Library</span>
+          <div class="planet-decor plants"></div>
+          <div class="planet-decor buildings"></div>
+          <div class="planet-decor cracks"></div>
+          <div class="planet-decor fireflies"></div>
+        </button>
+      </div>
 
-      <button class="planet planet-classroom" data-planet="Classroom" aria-label="Classroom Planet">
-        <span class="planet-label">Class</span>
-        <div class="planet-decor plants"></div>
-        <div class="planet-decor buildings"></div>
-        <div class="planet-decor cracks"></div>
-      </button>
+      <!-- Classroom — inner orbit -->
+      <div class="orbit-carrier" id="carrier-classroom" style="--orbit-dur:40s; --orbit-delay:-26.67s;">
+        <button class="planet planet-classroom" data-planet="Classroom" aria-label="Classroom Planet" style="left:125px;">
+          <div class="planet-storm" aria-hidden="true"></div>
+          <div class="planet-ring" aria-hidden="true"></div>
+          <span class="planet-label">Class</span>
+          <div class="planet-decor plants"></div>
+          <div class="planet-decor buildings"></div>
+          <div class="planet-decor cracks"></div>
+          <div class="planet-decor fireflies"></div>
+        </button>
+      </div>
     </section>
   </main>
 
@@ -106,6 +123,13 @@
         No feedback yet. Be the first to share!
       </div>
 
+      <div class="history-section">
+        <h3 class="section-title">Feedback History</h3>
+        <div class="history-list" id="feedbackHistory">
+          <p class="history-empty">No feedback submitted yet.</p>
+        </div>
+      </div>
+
       <div class="submit-section">
         <h3 class="section-title">Share Feedback</h3>
         <p class="section-subtitle">Select feedback type:</p>
@@ -137,6 +161,9 @@
       </div>
     </div>
   </div>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast"></div>
 
   <script src="script.js"></script>
 </body>

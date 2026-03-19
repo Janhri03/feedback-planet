@@ -4,11 +4,14 @@
 
 body {
   margin: 0;
-  font-family: Arial, sans-serif;
+  font-family: 'Segoe UI', Arial, sans-serif;
   color: white;
   min-height: 100vh;
   overflow: hidden;
-  background: radial-gradient(circle at center, #0a1f68 0%, #03103e 45%, #01081f 100%);
+  background:
+    radial-gradient(ellipse at 20% 40%, rgba(72, 0, 120, 0.35) 0%, transparent 55%),
+    radial-gradient(ellipse at 80% 70%, rgba(0, 40, 130, 0.35) 0%, transparent 55%),
+    radial-gradient(ellipse at 50% 60%, #0d1e6e 0%, #03103e 42%, #01081f 100%);
   position: relative;
 }
 
@@ -17,17 +20,28 @@ body {
   inset: -50%;
   background-image: url("https://www.transparenttextures.com/patterns/stardust.png");
   opacity: 0.55;
-  animation: moveStars 90s linear infinite;
+  animation: moveStars 110s linear infinite;
   z-index: 0;
+  pointer-events: none;
 }
 
 @keyframes moveStars {
-  from {
-    transform: translate(0, 0);
-  }
-  to {
-    transform: translate(-300px, -300px);
-  }
+  from { transform: translate(0, 0); }
+  to   { transform: translate(-300px, -300px); }
+}
+
+/* Individual twinkling dots injected by JS */
+.star-dot {
+  position: fixed;
+  border-radius: 50%;
+  background: white;
+  pointer-events: none;
+  z-index: 0;
+  animation: twinkleDot var(--dur, 3s) ease-in-out infinite var(--delay, 0s);
+}
+@keyframes twinkleDot {
+  0%, 100% { opacity: 0.1; transform: scale(0.8); }
+  50%       { opacity: 1;   transform: scale(1.6); }
 }
 
 .container {
@@ -155,15 +169,18 @@ h1 {
   width: 140px;
   height: 140px;
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, #ffd34d 0%, #ffb400 48%, #ff9d00 100%);
+  background: radial-gradient(circle at 32% 30%, #fff5a0 0%, #ffd34d 28%, #ffb400 55%, #ff8800 80%, #c95000 100%);
   box-shadow:
-    0 0 30px rgba(255, 180, 0, 0.8),
-    0 0 90px rgba(255, 180, 0, 0.45),
-    0 0 140px rgba(255, 180, 0, 0.2);
+    0 0 30px rgba(255, 180, 0, 0.9),
+    0 0 80px rgba(255, 145, 0, 0.55),
+    0 0 160px rgba(255, 120, 0, 0.28),
+    inset 0 -12px 30px rgba(180, 60, 0, 0.3);
 }
 
 .planet {
   position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
   width: 118px;
   height: 118px;
   border-radius: 50%;
@@ -172,32 +189,29 @@ h1 {
   font-size: 1.1rem;
   font-weight: 600;
   cursor: pointer;
-  box-shadow: 0 0 26px rgba(255, 255, 255, 0.18);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 0 26px rgba(255, 255, 255, 0.18), inset 0 -10px 20px rgba(0,0,0,0.2);
+  transition: box-shadow 0.25s ease;
   overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto; /* override carrier's pointer-events:none */
 }
 
 .planet:hover {
-  transform: scale(1.06);
-  box-shadow: 0 0 34px rgba(255, 255, 255, 0.36);
+  box-shadow: 0 0 44px rgba(255, 255, 255, 0.5), inset 0 -10px 20px rgba(0,0,0,0.18);
 }
 
 .planet-open {
-  top: 86px;
-  left: 50%;
-  transform: translateX(-50%);
-  background: #39cc6d;
+  background: radial-gradient(circle at 34% 32%, #7dffaa 0%, #39cc6d 44%, #1a7a3c 80%, #0d4020 100%);
 }
 
 .planet-open:hover {
-  transform: translateX(-50%) scale(1.06);
+  transform: translateY(-50%) scale(1.06);
 }
 
 .planet-library {
-  top: 50%;
-  right: 34px;
-  transform: translateY(-50%);
-  background: #45a8ea;
+  background: radial-gradient(circle at 34% 32%, #a0dcff 0%, #45a8ea 44%, #1460a8 80%, #092a55 100%);
 }
 
 .planet-library:hover {
@@ -205,10 +219,7 @@ h1 {
 }
 
 .planet-classroom {
-  top: 50%;
-  left: 34px;
-  transform: translateY(-50%);
-  background: #ef8d1f;
+  background: radial-gradient(circle at 34% 32%, #ffd7a0 0%, #ef8d1f 44%, #a05210 80%, #4c2005 100%);
 }
 
 .planet-classroom:hover {
@@ -218,12 +229,17 @@ h1 {
 .planet-label {
   position: relative;
   z-index: 3;
+  pointer-events: none;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.55);
+  white-space: nowrap;
 }
 
 .planet-decor {
   position: absolute;
   inset: 0;
   pointer-events: none;
+  border-radius: 50%;
+  overflow: hidden;
 }
 
 /* plants */
@@ -332,12 +348,13 @@ h1 {
   width: min(620px, 92vw);
   max-height: 92vh;
   overflow-y: auto;
-  background: linear-gradient(180deg, rgba(28, 43, 79, 0.98), rgba(17, 29, 60, 0.98));
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: linear-gradient(180deg, rgba(22, 35, 70, 0.99), rgba(12, 22, 50, 0.99));
+  border: 1px solid rgba(100, 140, 255, 0.18);
+  border-top: 3px solid rgba(100, 160, 255, 0.45);
   border-radius: 26px;
   padding: 34px 38px 30px;
   position: relative;
-  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55), 0 0 60px rgba(60, 100, 255, 0.08);
 }
 
 .modal-wide {
@@ -566,15 +583,573 @@ textarea::placeholder {
   padding: 18px;
   border: none;
   border-radius: 18px;
-  background: rgba(255, 255, 255, 0.12);
-  color: rgba(255, 255, 255, 0.9);
+  background: linear-gradient(135deg, #3a7bd5 0%, #5e35b1 100%);
+  color: white;
   font-size: 1.2rem;
   font-weight: 700;
   cursor: pointer;
+  box-shadow: 0 4px 20px rgba(58, 123, 213, 0.4);
+  transition: filter 0.2s ease, transform 0.15s ease;
+  letter-spacing: 0.02em;
 }
 
 .submit-btn:hover {
-  background: rgba(255, 255, 255, 0.18);
+  filter: brightness(1.12);
+  transform: translateY(-1px);
+}
+
+/* ── Orbit carriers (rotate around sun centre) ──────────────────────────── */
+.orbit-carrier {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 0; height: 0;
+  transform-origin: 0 0;
+  /* Use longhands — shorthand rejects angle values for delay/direction */
+  animation-name: orbitSpin;
+  animation-duration: var(--orbit-dur, 28s);
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  animation-delay: var(--orbit-delay, 0s);
+  pointer-events: none;
+}
+
+@keyframes orbitSpin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* ── Sun pulse ───────────────────────────────────────────────────────────── */
+.sun {
+  animation: sunPulse 4s ease-in-out infinite;
+}
+
+@keyframes sunPulse {
+  0%, 100% { box-shadow: 0 0 30px rgba(255,180,0,0.8), 0 0 90px rgba(255,180,0,0.45), 0 0 140px rgba(255,180,0,0.2); }
+  50%       { box-shadow: 0 0 50px rgba(255,200,0,1),   0 0 120px rgba(255,180,0,0.6), 0 0 200px rgba(255,160,0,0.28); }
+}
+
+/* ── Planet spin ─────────────────────────────────────────────────────────── */
+.planet {
+  animation: planetSpin var(--spin-dur, 24s) linear infinite;
+}
+
+.planet-label {
+  animation: counterSpin var(--spin-dur, 24s) linear infinite;
+}
+
+.planet-decor {
+  animation: counterSpin var(--spin-dur, 24s) linear infinite;
+}
+
+.planet-open     { --spin-dur: 80s; }
+.planet-library  { --spin-dur: 60s; }
+.planet-classroom{ --spin-dur: 100s; }
+
+@keyframes planetSpin {
+  from { transform: translateY(-50%) rotate(0deg); }
+  to   { transform: translateY(-50%) rotate(360deg); }
+}
+
+@keyframes counterSpin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(-360deg); }
+}
+
+/* ── Planet damage overlays ─────────────────────────────────────────────── */
+.planet--dark {
+  filter: brightness(0.68) saturate(0.5);
+}
+.planet--very-dark {
+  filter: brightness(0.45) saturate(0.3) hue-rotate(20deg);
+}
+
+/* ── Storm cloud (negative tier 5) ─────────────────────────────────────── */
+.planet-storm {
+  position: absolute;
+  inset: -18px;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(ellipse, transparent 40%, rgba(160,30,30,0.55) 70%, rgba(80,0,0,0.7) 100%);
+  animation: stormSpin 5s linear infinite;
+  transition: opacity 0.6s;
+  z-index: 6;
+}
+
+.planet-storm.storm-active { opacity: 1; }
+
+@keyframes stormSpin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* ── Space station ring (suggestion tier 5) ─────────────────────────────── */
+.planet-ring {
+  position: absolute;
+  inset: -14px;
+  border-radius: 50%;
+  border: 3px solid rgba(120,200,255,0);
+  box-shadow: none;
+  pointer-events: none;
+  animation: ringSpin 6s linear infinite;
+  transition: border-color 0.5s, box-shadow 0.5s;
+  z-index: 5;
+}
+
+.planet-ring.ring-active {
+  border-color: rgba(120,200,255,0.7);
+  box-shadow: 0 0 12px rgba(120,200,255,0.5), 0 0 24px rgba(80,160,255,0.3);
+}
+
+@keyframes ringSpin {
+  from { transform: rotate(0deg) rotateX(72deg); }
+  to   { transform: rotate(360deg) rotateX(72deg); }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   GAMIFICATION VISUAL CLASSES
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── Plant items base ────────────────────────────────────────────────────── */
+.plant-item {
+  position: absolute;
+  transform-origin: bottom center;
+  animation: plantSway var(--sway-dur, 3s) ease-in-out infinite var(--sway-delay, 0s);
+}
+
+@keyframes plantSway {
+  0%, 100% { rotate: var(--lean, -3deg); }
+  50%       { rotate: calc(var(--lean, -3deg) + 8deg); }
+}
+
+/* Tier 1 — Sprout */
+.plant-sprout { width: 20px; height: 20px; }
+
+.blade {
+  position: absolute;
+  bottom: 0;
+  width: 3px;
+  border-radius: 2px 2px 0 0;
+  background: linear-gradient(to top, #1a6b30, #3ecf68);
+  transform-origin: bottom center;
+}
+.blade:nth-child(1) { left: 2px;  height: 14px; rotate: -12deg; }
+.blade:nth-child(2) { left: 9px;  height: 18px; rotate: 0deg; }
+.blade:nth-child(3) { left: 14px; height: 13px; rotate: 10deg; }
+
+/* Tier 2 — Bush */
+.plant-bush { width: 24px; height: 22px; }
+
+.bush-body {
+  position: absolute;
+  bottom: 0;
+  width: 24px; height: 18px;
+  border-radius: 50% 50% 30% 30%;
+  background: radial-gradient(circle at 38% 38%, #5fe87a, #1c8a3a, #0d5020);
+  box-shadow: inset -2px -3px 5px rgba(0,0,0,0.3);
+}
+
+/* Tier 2 — Flower */
+.plant-flower { width: 18px; height: 26px; }
+
+.flower-stem {
+  position: absolute;
+  bottom: 0; left: 8px;
+  width: 2px; height: 14px;
+  background: #2a7a30;
+  border-radius: 1px;
+}
+.flower-head {
+  position: absolute;
+  bottom: 13px; left: 3px;
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ff80c0, #ff3090);
+  box-shadow: 0 0 6px rgba(255,80,160,0.6);
+}
+.flower-center {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: #ffe066;
+  box-shadow: 0 0 4px #ffaa00;
+}
+
+/* Tier 3/4 — Tree */
+.plant-tree { width: 20px; }
+
+.tree-trunk {
+  position: absolute;
+  bottom: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  background: linear-gradient(to top, #3d1d08, #6a3812);
+  border-radius: 2px;
+}
+.tree-trunk--thick { width: 6px; }
+
+.tree-canopy {
+  position: absolute;
+  left: 50%; transform: translateX(-50%);
+  border-radius: 55% 55% 40% 40%;
+  background: radial-gradient(circle at 36% 35%, #62ef80, #1e9440, #115525);
+  box-shadow: inset -2px -4px 7px rgba(0,0,0,0.3), 0 0 6px rgba(50,200,80,0.25);
+  width: 20px; height: 16px;
+  bottom: 10px;
+}
+
+/* Tier 4 lush variants */
+.tree-canopy--big {
+  width: 26px; height: 20px;
+  bottom: 14px;
+  background: radial-gradient(circle at 36% 35%, #80ffaa, #22aa48, #115530);
+}
+.tree-canopy--mid {
+  width: 20px; height: 16px;
+  bottom: 24px;
+  background: radial-gradient(circle at 36% 35%, #70ef90, #1e9440, #0d4820);
+}
+
+/* Tier 5 ancient variants */
+.tree-canopy--giant {
+  width: 32px; height: 26px;
+  bottom: 18px;
+  background: radial-gradient(circle at 36% 35%, #90ffb0, #28b050, #0e4820);
+  box-shadow: inset -3px -5px 8px rgba(0,0,0,0.35), 0 0 10px rgba(60,220,90,0.35);
+}
+.tree-canopy--giant2 {
+  width: 24px; height: 20px;
+  bottom: 34px;
+  background: radial-gradient(circle at 36% 35%, #70ef90, #1e8840, #0a3818);
+}
+
+/* Vine */
+.vine {
+  position: absolute;
+  width: 3px; height: 28px;
+  background: linear-gradient(to bottom, #1a7a30, #0d4818);
+  border-radius: 2px;
+  animation: vineWave 4s ease-in-out infinite var(--vine-delay, 0s);
+}
+.vine::before {
+  content: '';
+  position: absolute;
+  top: 8px; left: -5px;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: #2aa040;
+}
+.vine::after {
+  content: '';
+  position: absolute;
+  top: 18px; right: -5px;
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: #28b848;
+}
+@keyframes vineWave {
+  0%, 100% { transform: skewX(-6deg); }
+  50%       { transform: skewX(6deg); }
+}
+
+/* Firefly */
+.firefly {
+  position: absolute;
+  width: 3px; height: 3px;
+  border-radius: 50%;
+  background: rgba(255,255,120,0.9);
+  box-shadow: 0 0 5px #ffe066, 0 0 10px #ffcc00;
+  animation: fireflyPulse var(--ff-dur, 2s) ease-in-out infinite var(--ff-delay, 0s);
+}
+.firefly--bright {
+  width: 4px; height: 4px;
+  box-shadow: 0 0 7px #ffe066, 0 0 14px #ffcc00, 0 0 20px rgba(255,200,0,0.4);
+}
+@keyframes fireflyPulse {
+  0%, 100% { opacity: 0.1; transform: scale(0.7) translate(0,0); }
+  50%       { opacity: 1;   transform: scale(1.4) translate(2px,-2px); }
+}
+
+/* ── Hut (suggestion tier 1) ────────────────────────────────────────────── */
+.building-hut { position: absolute; width: 26px; }
+
+.hut-body {
+  position: absolute;
+  bottom: 0; left: 3px;
+  width: 20px; height: 14px;
+  background: linear-gradient(to top, #8b6914, #c49a28);
+  border-radius: 2px 2px 0 0;
+}
+.hut-roof {
+  position: absolute;
+  bottom: 13px; left: 0;
+  width: 0; height: 0;
+  border-left: 13px solid transparent;
+  border-right: 13px solid transparent;
+  border-bottom: 11px solid #8B3a10;
+}
+
+/* ── Proper building / skyscraper (tiers 2–5) ───────────────────────────── */
+.building-item {
+  position: absolute;
+  border-radius: 3px 3px 0 0;
+  overflow: visible;
+}
+
+.b-facade {
+  position: absolute;
+  inset: 0;
+  border-radius: 3px 3px 0 0;
+  overflow: hidden;
+  background: linear-gradient(170deg, #5a7299 0%, #3a4f70 55%, #26364e 100%);
+  box-shadow: inset 1px 1px 0 rgba(255,255,255,0.14), inset -1px 0 0 rgba(0,0,0,0.25);
+}
+.b-facade--sky {
+  background: linear-gradient(170deg, #4a90c4 0%, #255888 50%, #102840 100%);
+}
+.b-facade--future {
+  background: linear-gradient(170deg, #6060cc 0%, #303080 50%, #101030 100%);
+  box-shadow: inset 1px 1px 0 rgba(160,160,255,0.2), 0 0 8px rgba(100,100,255,0.3);
+}
+
+.b-winrow {
+  position: absolute;
+  left: 0; right: 0;
+  display: flex;
+  gap: 3px;
+  justify-content: center;
+}
+.b-win {
+  width: 5px; height: 5px;
+  border-radius: 1px;
+  background: rgba(180,210,255,0.18);
+  flex: 0 0 5px;
+}
+.b-win--lit {
+  background: rgba(255,240,150,0.85);
+  box-shadow: 0 0 4px rgba(255,220,80,0.8);
+  animation: winFlicker var(--fd,4s) ease-in-out infinite var(--fdel,0s);
+}
+@keyframes winFlicker {
+  0%,100% { opacity: 1; }
+  44%      { opacity: 0.55; }
+  48%      { opacity: 1; }
+  74%      { opacity: 0.75; }
+}
+
+.b-antenna {
+  position: absolute;
+  top: -14px; left: 50%;
+  transform: translateX(-50%);
+  width: 2px; height: 10px;
+  background: #7aaabf;
+  border-radius: 1px;
+}
+.b-antenna::after {
+  content: '';
+  position: absolute;
+  top: -4px; left: 50%;
+  transform: translateX(-50%);
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: #ff3a3a;
+  box-shadow: 0 0 6px rgba(255,60,60,0.9);
+  animation: beaconBlink 1.3s ease-in-out infinite var(--bdel, 0s);
+}
+@keyframes beaconBlink {
+  0%,100% { opacity: 1; }
+  50%      { opacity: 0.08; }
+}
+
+/* ── Dome city (suggestion tier 4) ─────────────────────────────────────── */
+.building-dome {
+  position: absolute;
+  width: 52px;
+}
+.dome-glass {
+  position: absolute;
+  bottom: 10px; left: 0;
+  width: 52px; height: 32px;
+  border-radius: 50% 50% 0 0;
+  background: radial-gradient(ellipse at 38% 38%, rgba(160,220,255,0.35), rgba(80,140,220,0.15));
+  border: 1px solid rgba(160,220,255,0.45);
+  box-shadow: 0 0 12px rgba(100,180,255,0.3), inset 0 0 10px rgba(160,220,255,0.1);
+}
+.dome-base {
+  position: absolute;
+  bottom: 10px; left: 4px;
+  width: 44px; height: 6px;
+  background: linear-gradient(to right, #304060, #506090, #304060);
+  border-radius: 2px;
+}
+
+/* ── Energy beam (tiers 4-5) ────────────────────────────────────────────── */
+.energy-beam {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2px;
+  height: 30px;
+  background: linear-gradient(to top, rgba(100,180,255,0.8), rgba(100,200,255,0));
+  border-radius: 2px;
+  animation: beamPulse 1.8s ease-in-out infinite var(--beam-delay, 0s);
+}
+@keyframes beamPulse {
+  0%,100% { opacity: 0.3; transform: translateX(-50%) scaleY(0.8); }
+  50%      { opacity: 1;   transform: translateX(-50%) scaleY(1.1); }
+}
+
+/* ── Crack items ────────────────────────────────────────────────────────── */
+.crack-item {
+  position: absolute;
+  pointer-events: none;
+}
+.crack-item svg { overflow: visible; }
+
+@keyframes lavaGlow {
+  0%,100% { opacity: 0.3; stroke: rgba(255,100,20,0.5); }
+  50%      { opacity: 1;   stroke: rgba(255,210,50,0.95); }
+}
+
+/* ── Crater + smoke (negative tier 3) ───────────────────────────────────── */
+.crater {
+  position: absolute;
+  width: 14px; height: 8px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #2a1008 30%, #180800 100%);
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.7), 0 0 6px rgba(100,40,20,0.4);
+}
+.smoke {
+  position: absolute;
+  bottom: 6px; left: 4px;
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: rgba(160,130,120,0.7);
+  animation: smokeRise 2.4s ease-out infinite var(--sm-delay, 0s);
+}
+@keyframes smokeRise {
+  0%   { opacity: 0.8; transform: translateY(0) scale(1); }
+  100% { opacity: 0;   transform: translateY(-18px) scale(2.5); }
+}
+
+/* ── Toast notification ─────────────────────────────────────────────────── */
+.toast {
+  position: fixed;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%) translateY(16px);
+  padding: 13px 26px;
+  border-radius: 14px;
+  background: rgba(20,35,80,0.96);
+  border: 1px solid rgba(110,147,255,0.35);
+  color: white;
+  font-size: 0.98rem;
+  font-weight: 600;
+  z-index: 999;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s, transform 0.28s;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 8px 28px rgba(0,0,0,0.45);
+  white-space: nowrap;
+}
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ── Feedback History ───────────────────────────────────────────────────── */
+.history-section {
+  margin-top: 4px;
+}
+
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 240px;
+  overflow-y: auto;
+  padding-right: 4px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255,255,255,0.15) transparent;
+}
+
+.history-list::-webkit-scrollbar {
+  width: 4px;
+}
+.history-list::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.15);
+  border-radius: 4px;
+}
+
+.history-empty {
+  color: rgba(255,255,255,0.38);
+  font-size: 0.95rem;
+  margin: 0;
+  padding: 8px 0;
+}
+
+.history-entry {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  transition: background 0.15s;
+}
+
+.history-entry:hover {
+  background: rgba(255,255,255,0.07);
+}
+
+.history-badge {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+}
+
+.history-badge--positive  { background: rgba(0, 200, 120, 0.18); border: 1px solid rgba(0,200,120,0.3); }
+.history-badge--suggestion{ background: rgba(255,190,0,0.15);    border: 1px solid rgba(255,190,0,0.28); }
+.history-badge--negative  { background: rgba(255, 80,80,0.15);   border: 1px solid rgba(255,80,80,0.28); }
+
+.history-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.history-type {
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+
+.history-type--positive  { color: #4ade80; }
+.history-type--suggestion{ color: #fbbf24; }
+.history-type--negative  { color: #f87171; }
+
+.history-text {
+  font-size: 0.93rem;
+  color: rgba(255,255,255,0.75);
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+.history-time {
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.35);
+  margin-top: 4px;
 }
 
 @media (max-width: 900px) {
@@ -611,18 +1186,6 @@ textarea::placeholder {
     width: 96px;
     height: 96px;
     font-size: 1rem;
-  }
-
-  .planet-open {
-    top: 78px;
-  }
-
-  .planet-library {
-    right: 22px;
-  }
-
-  .planet-classroom {
-    left: 22px;
   }
 
   .stats-grid,
@@ -678,18 +1241,6 @@ textarea::placeholder {
     width: 76px;
     height: 76px;
     font-size: 0.9rem;
-  }
-
-  .planet-open {
-    top: 48px;
-  }
-
-  .planet-library {
-    right: 6px;
-  }
-
-  .planet-classroom {
-    left: 6px;
   }
 
   .info-box {
