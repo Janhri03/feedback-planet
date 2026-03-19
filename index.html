@@ -14,9 +14,10 @@
   <div class="info-box" id="infoBox">
     <h3>How It Works</h3>
     <p>• Click on any planet to leave feedback.</p>
-    <p>• Choose whether your feedback is positive, a suggestion, or something that needs work.</p>
-    <p>• Add extra thoughts if you want to explain more.</p>
-    <p>• This helps each area improve over time.</p>
+    <p>• Positive feedback helps the planet grow plants.</p>
+    <p>• Suggestions add new buildings and improvements.</p>
+    <p>• Negative feedback creates cracks to show problems.</p>
+    <p>• Each planet also shows live feedback statistics.</p>
   </div>
 
   <main class="container">
@@ -32,66 +33,108 @@
 
       <div class="sun"></div>
 
-      <button
-        class="planet planet-open"
-        data-planet="Open Area"
-        aria-label="Open Area Planet"
-      >
-        Open
+      <button class="planet planet-open" data-planet="Open Area" aria-label="Open Area Planet">
+        <span class="planet-label">Open</span>
+        <div class="planet-decor plants"></div>
+        <div class="planet-decor buildings"></div>
+        <div class="planet-decor cracks"></div>
       </button>
 
-      <button
-        class="planet planet-library"
-        data-planet="Library"
-        aria-label="Library Planet"
-      >
-        Library
+      <button class="planet planet-library" data-planet="Library" aria-label="Library Planet">
+        <span class="planet-label">Library</span>
+        <div class="planet-decor plants"></div>
+        <div class="planet-decor buildings"></div>
+        <div class="planet-decor cracks"></div>
       </button>
 
-      <button
-        class="planet planet-classroom"
-        data-planet="Classroom"
-        aria-label="Classroom Planet"
-      >
-        Class
+      <button class="planet planet-classroom" data-planet="Classroom" aria-label="Classroom Planet">
+        <span class="planet-label">Class</span>
+        <div class="planet-decor plants"></div>
+        <div class="planet-decor buildings"></div>
+        <div class="planet-decor cracks"></div>
       </button>
     </section>
   </main>
 
   <div class="modal" id="feedbackModal">
-    <div class="modal-content">
+    <div class="modal-content modal-wide">
       <button class="close-btn" id="closeModalBtn" aria-label="Close feedback modal">×</button>
 
-      <h2>Share Feedback</h2>
-      <h4 id="planetName">Planet</h4>
-      <p id="planetDescription">Share feedback about your experience.</p>
+      <h2 id="planetName">Library Planet</h2>
+      <p id="planetDescription">Quiet study environments and individual focus spaces</p>
 
-      <p class="section-label">Select feedback type:</p>
+      <div class="planet-status-card">
+        <div class="status-top">
+          <span class="status-mark">—</span>
+          <div>
+            <h3 id="planetStage">Developing</h3>
+            <p id="planetStageText">Growing with potential</p>
+          </div>
+        </div>
 
-      <div class="feedback-options">
-        <button class="option" data-type="Positive" type="button">
-          <span class="icon">👍</span>
-          <span>Positive</span>
-        </button>
-        <button class="option" data-type="Suggestion" type="button">
-          <span class="icon">💡</span>
-          <span>Suggestion</span>
-        </button>
-        <button class="option" data-type="Needs Work" type="button">
-          <span class="icon">👎</span>
-          <span>Needs Work</span>
-        </button>
+        <div class="health-row">
+          <span>Planet Health Score</span>
+          <span id="healthScoreNumber">0</span>
+        </div>
+        <div class="health-bar">
+          <div class="health-fill" id="healthFill"></div>
+        </div>
       </div>
 
-      <label class="section-label" for="feedbackText">Additional thoughts (optional):</label>
-      <textarea
-        id="feedbackText"
-        placeholder="Share more details about your experience..."
-      ></textarea>
+      <div class="stats-grid">
+        <div class="stat-card stat-positive">
+          <div class="stat-icon">👍</div>
+          <div class="stat-number" id="positiveCount">0</div>
+          <div class="stat-label">Positive</div>
+        </div>
 
-      <button class="submit-btn" id="submitFeedbackBtn" type="button">
-        Submit Feedback
-      </button>
+        <div class="stat-card stat-suggestion">
+          <div class="stat-icon">💡</div>
+          <div class="stat-number" id="suggestionCount">0</div>
+          <div class="stat-label">Suggestions</div>
+        </div>
+
+        <div class="stat-card stat-negative">
+          <div class="stat-icon">👎</div>
+          <div class="stat-number" id="negativeCount">0</div>
+          <div class="stat-label">Needs Work</div>
+        </div>
+      </div>
+
+      <h3 class="section-title">Planet Features</h3>
+      <div class="feature-summary" id="featureSummary">
+        No feedback yet. Be the first to share!
+      </div>
+
+      <div class="submit-section">
+        <h3 class="section-title">Share Feedback</h3>
+        <p class="section-subtitle">Select feedback type:</p>
+
+        <div class="feedback-options">
+          <button class="option" data-type="Positive" type="button">
+            <span class="icon">👍</span>
+            <span>Positive</span>
+          </button>
+          <button class="option" data-type="Suggestion" type="button">
+            <span class="icon">💡</span>
+            <span>Suggestion</span>
+          </button>
+          <button class="option" data-type="Needs Work" type="button">
+            <span class="icon">👎</span>
+            <span>Needs Work</span>
+          </button>
+        </div>
+
+        <label class="section-subtitle" for="feedbackText">Additional thoughts (optional):</label>
+        <textarea
+          id="feedbackText"
+          placeholder="Share more details about your experience..."
+        ></textarea>
+
+        <button class="submit-btn" id="submitFeedbackBtn" type="button">
+          Submit Feedback
+        </button>
+      </div>
     </div>
   </div>
 
