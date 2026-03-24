@@ -7,8 +7,10 @@ const planetName        = document.getElementById("planetName");
 const planetDescription = document.getElementById("planetDescription");
 const planetButtons     = document.querySelectorAll(".planet");
 const optionButtons     = document.querySelectorAll(".option");
-const submitFeedbackBtn = document.getElementById("submitFeedbackBtn");
-const feedbackText      = document.getElementById("feedbackText");
+const submitFeedbackBtn  = document.getElementById("submitFeedbackBtn");
+const feedbackText       = document.getElementById("feedbackText");
+const improveText        = document.getElementById("improveText");
+const improveFieldWrap   = document.getElementById("improveFieldWrap");
 const toast             = document.getElementById("toast");
 
 const positiveCountEl   = document.getElementById("positiveCount");
@@ -507,6 +509,8 @@ function openModal(planet) {
   feedbackModal.classList.add("show");
   selectedFeedbackType = "";
   feedbackText.value   = "";
+  improveText.value    = "";
+  improveFieldWrap.style.display = "none";
   optionButtons.forEach(b => b.classList.remove("selected"));
   updateModalStats(planet);
 }
@@ -522,6 +526,8 @@ optionButtons.forEach(opt => {
     optionButtons.forEach(b => b.classList.remove("selected"));
     opt.classList.add("selected");
     selectedFeedbackType = opt.dataset.type;
+    improveFieldWrap.style.display = selectedFeedbackType === "Needs Work" ? "block" : "none";
+    if (selectedFeedbackType !== "Needs Work") improveText.value = "";
   });
 });
 
@@ -533,7 +539,7 @@ submitFeedbackBtn.addEventListener("click", () => {
   else if (selectedFeedbackType === "Suggestion")  data.suggestion += 1;
   else if (selectedFeedbackType === "Needs Work")  data.negative   += 1;
 
-  data.entries.push({ type: selectedFeedbackType, text: feedbackText.value.trim(), createdAt: new Date().toISOString() });
+  data.entries.push({ type: selectedFeedbackType, improve: selectedFeedbackType === "Needs Work" ? improveText.value.trim() : "", text: feedbackText.value.trim(), createdAt: new Date().toISOString() });
 
   saveData();
   renderPlanetDecor();
@@ -541,6 +547,8 @@ submitFeedbackBtn.addEventListener("click", () => {
 
   selectedFeedbackType = "";
   feedbackText.value   = "";
+  improveText.value    = "";
+  improveFieldWrap.style.display = "none";
   optionButtons.forEach(b => b.classList.remove("selected"));
   showToast(`✅ Feedback submitted for ${currentPlanet} Planet!`);
 });
